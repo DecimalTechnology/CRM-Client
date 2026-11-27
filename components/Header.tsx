@@ -1,153 +1,111 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { User, Menu, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import {
+  Menu,
+  Search,
+  Plus,
+  LogOut,
+  User,
+} from "lucide-react";
+import {
+  getCurrentUser,
+  isGlobalAdmin,
+  clearAuthSession,
+  AuthUser,
+} from "../app/utils/auth";
+import { useRouter } from "next/navigation";
+import { useShell } from "./ShellContext";
 
-export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+interface HeaderProps {
+  onOpenMobileMenu?: () => void;
+  onOpenProfile?: () => void;
+  title?: string;
+  subtitle?: string;
+}
 
-  const isActive = (path: string) => pathname === path;
+export default function Header({
+  onOpenMobileMenu,
+  onOpenProfile,
+  title,
+}: HeaderProps) {
+  const router = useRouter();
+  const { title: shellTitle } = useShell();
+  const [user, setUser] = useState<AuthUser | null>(() => getCurrentUser());
+
+  const displayTitle = title || shellTitle || "Action Desk";
+
+  useEffect(() => {
+    setUser(getCurrentUser());
+  }, []);
+
+  const isAdmin = isGlobalAdmin(user);
+
+  const handleLogout = () => {
+    clearAuthSession();
+    router.push("/login");
+  };
 
   return (
-    <header className="bg-[#090d16] text-white sticky top-0 z-50 backdrop-blur-md">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-
-
-
-
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center focus:outline-none">
-          <Image
-            src="/logo.png"
-            alt="GymOn"
-            width={240}
-            height={60}
-            className="h-12 sm:h-14 w-auto object-contain"
-            priority
-          />
-        </Link>
-
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
-          <Link
-            href="/"
-            className={`transition-colors relative py-1 ${isActive("/")
-                ? "text-[#00b4d8] font-semibold after:content-[''] after:absolute after:-bottom-0.5 after:left-0 after:right-0 after:h-[2px] after:bg-[#00b4d8] after:rounded-full"
-                : "text-slate-300 hover:text-white"
-              }`}
-          >
-            Home
-          </Link>
-
-          <Link
-            href="/gyms"
-            className={`transition-colors ${isActive("/gyms") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
-              }`}
-          >
-            Find Gyms
-          </Link>
-
-          <Link
-            href="/list-your-gym"
-            className={`transition-colors ${isActive("/list-your-gym") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
-              }`}
-          >
-            List Your Gym
-          </Link>
-
-          <Link
-            href="/about"
-            className={`transition-colors ${isActive("/about") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
-              }`}
-          >
-            About
-          </Link>
-
-          <Link
-            href="/faq"
-            className={`transition-colors ${isActive("/faq") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
-              }`}
-          >
-            FAQ
-          </Link>
-
-          <Link
-            href="/contact"
-            className={`transition-colors ${isActive("/contact") ? "text-[#00b4d8] font-semibold" : "text-slate-300 hover:text-white"
-              }`}
-          >
-            Contact
-          </Link>
-        </nav>
-
-        {/* Mobile menu button */}
-        <div className="md:hidden flex items-center">
+    <header className="h-12 w-full bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 font-sans select-none">
+      
+      {/* Left: Module Title & Mobile Toggle */}
+      <div className="flex items-center gap-3">
+        {onOpenMobileMenu && (
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-slate-400 hover:text-white rounded-lg focus:outline-none cursor-pointer"
-            aria-label="Toggle Navigation Menu"
+            onClick={onOpenMobileMenu}
+            className="lg:hidden p-1 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            <Menu className="w-5 h-5" />
           </button>
-        </div>
+        )}
+        <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">
+          {displayTitle}
+        </h1>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#090d16] px-4 pt-2 pb-6 space-y-4">
-          <Link
-            href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-[#00b4d8] font-semibold py-2"
-          >
-            Home
-          </Link>
-          <Link
-            href="/gyms"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
-          >
-            Find Gyms
-          </Link>
-          <Link
-            href="/list-your-gym"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
-          >
-            List Your Gym
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
-          >
-            About
-          </Link>
-          <Link
-            href="/faq"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
-          >
-            FAQ
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-slate-300 hover:text-white font-medium py-2"
-          >
-            Contact
-          </Link>
+      {/* Right: Search box + Quick Add + User Profile */}
+      <div className="flex items-center gap-3">
+        {/* Search records box */}
+        <div className="relative w-56 sm:w-64 hidden sm:block">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            placeholder="Search records"
+            className="w-full bg-[#f1f3f6] hover:bg-[#ebedf1] focus:bg-white border border-transparent focus:border-blue-500 rounded text-[12.5px] text-slate-800 placeholder:text-slate-400 pl-8 pr-2.5 py-1 focus:outline-none transition-colors"
+          />
         </div>
-      )}
+
+        {/* Quick Add "+" Button */}
+        <button
+          onClick={() => router.push("/leads/create")}
+          title="Create Lead"
+          className="w-6.5 h-6.5 rounded bg-[#ebf3ff] hover:bg-[#dbe9fe] text-[#1976d2] border border-[#cbe0ff] flex items-center justify-center font-bold transition-colors cursor-pointer"
+        >
+          <Plus className="w-4 h-4 stroke-[2.5]" />
+        </button>
+
+        {/* User Profile Avatar & Sign Out */}
+        <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
+          <button
+            onClick={onOpenProfile}
+            type="button"
+            title={`${user?.name || user?.email} (${isAdmin ? "Global Admin" : "Sub-Admin"}) - Open Profile Sidebar`}
+            className="w-7 h-7 rounded-full bg-[#1976d2] hover:bg-blue-700 text-white font-semibold text-[11px] flex items-center justify-center uppercase cursor-pointer select-none transition-all hover:scale-105 shadow-xs"
+          >
+            {user?.name ? user.name.slice(0, 2) : <User className="w-3.5 h-3.5" />}
+          </button>
+          <button
+            onClick={handleLogout}
+            title="Sign Out"
+            className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+      </div>
+
     </header>
   );
 }

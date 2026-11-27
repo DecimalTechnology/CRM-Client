@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import "./globals.css";
+import AppLayoutClient from "@/components/AppLayoutClient";
 
 export const metadata: Metadata = {
-  title: "GYM ON - Find the Perfect Gym Near You",
-  description: "Search nearby gyms, compare day-pass prices, and request entry in minutes. Access every gym with GYM ON.",
+  title: "Decimal CRM",
+  description: "Unified Customer Experience and CRM Platform",
 };
 
 export default function RootLayout({
@@ -14,13 +13,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-screen flex flex-col bg-[#0b0f19] text-slate-100 selection:bg-[#00b4d8] selection:text-slate-950">
-        <Header />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen antialiased">
+        <AppLayoutClient>{children}</AppLayoutClient>
       </body>
     </html>
   );
 }
-
