@@ -283,11 +283,11 @@ export default function SmartSuggestionsClient() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
+    <div className="p-3 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-4 sm:space-y-6">
       {/* ================= HEADER ================= */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
             {greeting}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
@@ -296,14 +296,14 @@ export default function SmartSuggestionsClient() {
         </div>
 
         {/* Controls: Segmented Toggle & Refresh */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <div className="inline-flex items-center bg-white rounded-xl p-1 border border-slate-200/90 shadow-xs text-xs font-semibold">
             <button
               onClick={() => {
                 setViewMode("my");
                 setSelectedUserId("");
               }}
-              className={`px-3.5 py-1.5 rounded-lg transition-all ${
+              className={`px-3 sm:px-3.5 py-1.5 rounded-lg transition-all ${
                 viewMode === "my"
                   ? "bg-[#4338ca] text-white shadow-xs font-medium"
                   : "text-slate-600 hover:text-slate-900"
@@ -313,7 +313,7 @@ export default function SmartSuggestionsClient() {
             </button>
             <button
               onClick={() => setViewMode("team")}
-              className={`px-3.5 py-1.5 rounded-lg transition-all ${
+              className={`px-3 sm:px-3.5 py-1.5 rounded-lg transition-all ${
                 viewMode === "team"
                   ? "bg-[#4338ca] text-white shadow-xs font-medium"
                   : "text-slate-600 hover:text-slate-900"
@@ -327,7 +327,7 @@ export default function SmartSuggestionsClient() {
             <select
               value={selectedUserId}
               onChange={(e) => setSelectedUserId(e.target.value)}
-              className="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs focus:outline-hidden"
+              className="bg-white border border-slate-200 rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs focus:outline-hidden"
             >
               <option value="">All Team</option>
               {teamMembers.map((m) => (
@@ -341,7 +341,7 @@ export default function SmartSuggestionsClient() {
           <button
             onClick={() => fetchData(true)}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-[#4338ca] hover:bg-[#3730a3] text-white shadow-xs transition-all cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-medium bg-[#4338ca] hover:bg-[#3730a3] text-white shadow-xs transition-all cursor-pointer disabled:opacity-60"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -352,84 +352,84 @@ export default function SmartSuggestionsClient() {
       </div>
 
       {/* ================= 4 METRIC CARDS IN A ROW ================= */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {/* Card 1: All items */}
         <div
           onClick={() => setActiveTab("all")}
-          className={`bg-white rounded-2xl p-4 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-4 ${
+          className={`bg-white rounded-2xl p-3 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-3 sm:gap-4 ${
             activeTab === "all"
               ? "border-2 border-indigo-500 ring-2 ring-indigo-500/15"
               : "border border-slate-100 hover:border-slate-300"
           }`}
         >
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
-            <Star className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
+            <Star className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-bold text-slate-900">
+            <div className="text-lg sm:text-2xl font-bold text-slate-900">
               {summary.total}
             </div>
-            <div className="text-xs text-slate-500 font-medium">All items</div>
+            <div className="text-[11px] sm:text-xs text-slate-500 font-medium">All items</div>
           </div>
         </div>
 
         {/* Card 2: Overdue */}
         <div
           onClick={() => setActiveTab("overdue")}
-          className={`bg-white rounded-2xl p-4 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-4 ${
+          className={`bg-white rounded-2xl p-3 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-3 sm:gap-4 ${
             activeTab === "overdue"
               ? "border-2 border-indigo-500 ring-2 ring-indigo-500/15"
               : "border border-slate-100 hover:border-slate-300"
           }`}
         >
-          <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 shrink-0">
-            <Clock className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 shrink-0">
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-bold text-slate-900">
+            <div className="text-lg sm:text-2xl font-bold text-slate-900">
               {summary.overdue}
             </div>
-            <div className="text-xs text-slate-500 font-medium">Overdue</div>
+            <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Overdue</div>
           </div>
         </div>
 
         {/* Card 3: Due today */}
         <div
           onClick={() => setActiveTab("today")}
-          className={`bg-white rounded-2xl p-4 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-4 ${
+          className={`bg-white rounded-2xl p-3 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-3 sm:gap-4 ${
             activeTab === "today"
               ? "border-2 border-indigo-500 ring-2 ring-indigo-500/15"
               : "border border-slate-100 hover:border-slate-300"
           }`}
         >
-          <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500 shrink-0">
-            <Calendar className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500 shrink-0">
+            <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-bold text-slate-900">
+            <div className="text-lg sm:text-2xl font-bold text-slate-900">
               {summary.today}
             </div>
-            <div className="text-xs text-slate-500 font-medium">Due today</div>
+            <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Due today</div>
           </div>
         </div>
 
         {/* Card 4: Deals at risk */}
         <div
           onClick={() => setActiveTab("deals")}
-          className={`bg-white rounded-2xl p-4 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-4 ${
+          className={`bg-white rounded-2xl p-3 sm:p-5 shadow-xs transition-all cursor-pointer flex items-center gap-3 sm:gap-4 ${
             activeTab === "deals"
               ? "border-2 border-indigo-500 ring-2 ring-indigo-500/15"
               : "border border-slate-100 hover:border-slate-300"
           }`}
         >
-          <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 shrink-0">
-            <DollarSign className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 shrink-0">
+            <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-bold text-slate-900">
+            <div className="text-lg sm:text-2xl font-bold text-slate-900">
               {summary.salesOpportunities}
             </div>
-            <div className="text-xs text-slate-500 font-medium">Deals at risk</div>
+            <div className="text-[11px] sm:text-xs text-slate-500 font-medium">Deals at risk</div>
           </div>
         </div>
       </div>

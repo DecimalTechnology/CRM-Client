@@ -601,10 +601,10 @@ export default function DailyTask135Client() {
       )}
 
       {/* Top Controls Bar: Date Navigation & Team Switcher */}
-      <div className="bg-white rounded-xl shadow-xs border border-slate-200/80 p-3.5 px-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-xl shadow-xs border border-slate-200/80 p-3 sm:p-3.5 px-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         
         {/* Left: Date Switcher */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <div className="flex items-center bg-slate-100 rounded-lg p-1 border border-slate-200">
             <button
               onClick={handlePrevDay}
@@ -615,7 +615,7 @@ export default function DailyTask135Client() {
             </button>
             <button
               onClick={handleToday}
-              className={`px-3 py-1 rounded-md text-[12.5px] font-medium transition-colors cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1 rounded-md text-[12.5px] font-medium transition-colors cursor-pointer ${
                 selectedDate === formatDateStr(new Date())
                   ? "bg-white text-[#1976d2] shadow-xs font-semibold"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
@@ -644,8 +644,8 @@ export default function DailyTask135Client() {
           </div>
 
           {/* Date Heading & Status Badge */}
-          <div className="flex items-center gap-2 pl-1">
-            <span className="text-[15px] font-bold text-slate-900">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pl-1">
+            <span className="text-[14px] sm:text-[15px] font-bold text-slate-900">
               {formatDisplayDate(selectedDate)}
             </span>
             {relativeLabel && (
@@ -674,11 +674,11 @@ export default function DailyTask135Client() {
         {/* Right: Sub-Admin Selector (Super Admin) */}
         {isAdmin && (
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-slate-400" />
+            <Users className="w-4 h-4 text-slate-400 shrink-0" />
             <select
               value={selectedUserId}
               onChange={(e) => setSelectedUserId(e.target.value)}
-              className="bg-slate-50 border border-slate-200 text-slate-700 text-[12.5px] font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"
+              className="bg-slate-50 border border-slate-200 text-slate-700 text-[12.5px] font-medium rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer w-full md:w-auto"
             >
               <option value="">My Daily Tasks</option>
               {admins.map((adm) => (
@@ -692,17 +692,17 @@ export default function DailyTask135Client() {
       </div>
 
       {/* 1-3-5 Daily Productivity Focus Banner (Clean Light Design) */}
-      <div className="bg-white text-slate-800 rounded-xl p-5 shadow-2xs border border-slate-200">
+      <div className="bg-white text-slate-800 rounded-xl p-3.5 sm:p-5 shadow-2xs border border-slate-200">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           
           {/* Left Text & Progress Bar */}
           <div className="flex-1 space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <h3 className="text-[15px] font-bold tracking-tight text-slate-900">
+                <h3 className="text-[14px] sm:text-[15px] font-bold tracking-tight text-slate-900">
                   1-3-5 Daily Productivity Focus
                 </h3>
-                <span className="text-[12px] text-slate-500 font-medium">
+                <span className="text-[11.5px] sm:text-[12px] text-slate-500 font-medium">
                   {completedTasks} of {totalTasks} completed
                 </span>
               </div>
@@ -722,17 +722,17 @@ export default function DailyTask135Client() {
           </div>
 
           {/* Right Percentage & 3 Pills */}
-          <div className="flex items-center gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
             
             {/* Percentage Display */}
             <div className="text-right pr-2">
-              <span className="text-[26px] font-extrabold text-slate-900 leading-none tracking-tight">
+              <span className="text-[24px] sm:text-[26px] font-extrabold text-slate-900 leading-none tracking-tight">
                 {percentage}%
               </span>
             </div>
 
             {/* 1 MAJOR Pill */}
-            <div className="flex flex-col items-center justify-center px-3.5 py-2 rounded-lg bg-rose-50/70 border border-rose-200/80 min-w-[70px]">
+            <div className="flex-1 sm:flex-initial flex flex-col items-center justify-center px-3.5 py-2 rounded-lg bg-rose-50/70 border border-rose-200/80 min-w-[70px]">
               <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
                 1 MAJOR
               </span>
@@ -742,7 +742,7 @@ export default function DailyTask135Client() {
             </div>
 
             {/* 3 MEDIUM Pill */}
-            <div className="flex flex-col items-center justify-center px-3.5 py-2 rounded-lg bg-blue-50/70 border border-blue-200/80 min-w-[70px]">
+            <div className="flex-1 sm:flex-initial flex flex-col items-center justify-center px-3.5 py-2 rounded-lg bg-blue-50/70 border border-blue-200/80 min-w-[70px]">
               <span className="text-[10px] uppercase font-bold text-[#1976d2] tracking-wider">
                 3 MEDIUM
               </span>
@@ -752,7 +752,7 @@ export default function DailyTask135Client() {
             </div>
 
             {/* 5 LOW Pill */}
-            <div className="flex flex-col items-center justify-center px-3.5 py-2 rounded-lg bg-emerald-50/70 border border-emerald-200/80 min-w-[70px]">
+            <div className="flex-1 sm:flex-initial flex flex-col items-center justify-center px-3.5 py-2 rounded-lg bg-emerald-50/70 border border-emerald-200/80 min-w-[70px]">
               <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider">
                 5 LOW
               </span>

@@ -596,7 +596,7 @@ exports.createLead = async (req, res) => {
       mobile = "",
       industry = "-None-",
       leadSource = "-None-",
-      leadStatus = "Not Reachable",
+      leadStatus = "Not Contacted",
       rating = "-None-",
       website = "",
       emailOptOut = false,

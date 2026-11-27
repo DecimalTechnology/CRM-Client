@@ -62,7 +62,7 @@ export default function AppLayoutClient({
           />
 
           {/* Page Content: Only this section updates when navigating */}
-          <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+          <main className="flex-1 p-2.5 sm:p-4 md:p-6 overflow-y-auto min-w-0">
             {children}
           </main>
         </div>

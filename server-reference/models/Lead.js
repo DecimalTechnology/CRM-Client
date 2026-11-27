@@ -59,7 +59,7 @@ const leadSchema = new mongoose.Schema(
     leadStatus: {
       type: String,
       required: [true, "Lead Status is required"],
-      default: "Not Reachable",
+      default: "Not Contacted",
     },
     rating: {
       type: String,

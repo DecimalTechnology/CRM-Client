@@ -213,12 +213,12 @@ export default function DashboardClient() {
       </div>
 
       {/* Primary KPI Ribbon (6 Cards) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
         
         {/* 1. Won Revenue */}
         <Link
           href="/sales-forecast"
-          className="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
+          className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs">
             <span>Won Revenue</span>
@@ -235,7 +235,7 @@ export default function DashboardClient() {
         {/* 2. Net Profit */}
         <Link
           href="/profit"
-          className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 shadow-2xs hover:shadow-xs transition-all group"
+          className="p-3 sm:p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 shadow-2xs hover:shadow-xs transition-all group"
         >
           <div className="flex items-center justify-between text-emerald-800 text-xs font-semibold">
             <span>Net Profit</span>
@@ -252,7 +252,7 @@ export default function DashboardClient() {
         {/* 3. Open Pipeline */}
         <Link
           href="/sales-forecast?tab=forecast"
-          className="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
+          className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs">
             <span>Open Pipeline</span>
@@ -269,7 +269,7 @@ export default function DashboardClient() {
         {/* 4. Weighted Forecast */}
         <Link
           href="/sales-forecast?tab=forecast"
-          className="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
+          className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs">
             <span>Weighted Forecast</span>
@@ -286,7 +286,7 @@ export default function DashboardClient() {
         {/* 5. Total Leads */}
         <Link
           href="/leads"
-          className="p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
+          className="p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all group"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs">
             <span>Total Leads</span>
@@ -303,7 +303,7 @@ export default function DashboardClient() {
         {/* 6. Active Tasks */}
         <Link
           href="/tasks"
-          className={`p-3.5 rounded-xl border shadow-2xs hover:shadow-xs transition-all group ${
+          className={`p-3 sm:p-3.5 rounded-xl border shadow-2xs hover:shadow-xs transition-all group ${
             metrics.overdueTasks > 0 ? "border-rose-200 bg-rose-50/40" : "border-slate-200 bg-white"
           }`}
         >
@@ -570,7 +570,7 @@ export default function DashboardClient() {
                     </p>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
-                    {lead.leadStatus || "Not Reachable"}
+                    {lead.leadStatus || "Not Contacted"}
                   </span>
                 </div>
               ))

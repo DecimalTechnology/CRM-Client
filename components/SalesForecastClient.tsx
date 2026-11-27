@@ -577,7 +577,7 @@ export default function SalesForecastClient() {
   ];
 
   return (
-    <div className="w-full min-h-[calc(100vh-3rem)] bg-[#f4f5f8] p-4 sm:p-6 text-slate-800 font-sans">
+    <div className="w-full min-h-[calc(100vh-3rem)] bg-[#f4f5f8] p-2.5 sm:p-4 md:p-6 text-slate-800 font-sans">
       
       {/* Toast Notification Banner */}
       {toast && (
@@ -1064,8 +1064,8 @@ export default function SalesForecastClient() {
               Monthly audit snapshots comparing targets with actual won revenue
             </p>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-[12.5px] border-collapse">
+            <div className="overflow-x-auto min-w-0">
+              <table className="w-full text-left text-[12.5px] border-collapse min-w-[650px]">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 font-semibold text-[11.5px] uppercase tracking-wider">
                     <th className="py-2.5 px-3">Period</th>
@@ -1148,7 +1148,7 @@ export default function SalesForecastClient() {
                   </p>
                 </div>
               ) : (
-                <table className="w-full text-left text-[12.5px] border-collapse">
+                <table className="w-full text-left text-[12.5px] border-collapse min-w-[700px]">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
                       <th className="py-3 px-4">Period</th>
@@ -1471,7 +1471,7 @@ export default function SalesForecastClient() {
           {dealViewMode === "table" && (
             <div className="bg-white rounded-lg border border-slate-200 shadow-2xs overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-[12.5px] border-collapse">
+                <table className="w-full text-left text-[12.5px] border-collapse min-w-[700px]">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
                       <th className="py-3 px-4">Deal Title</th>
@@ -1601,7 +1601,7 @@ export default function SalesForecastClient() {
                   <p className="text-[14px] font-medium text-slate-600">No Service Deals in Selected Period</p>
                 </div>
               ) : (
-                <table className="w-full text-left text-[12.5px] border-collapse">
+                <table className="w-full text-left text-[12.5px] border-collapse min-w-[700px]">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
                       <th className="py-3 px-4">Service</th>
@@ -1675,7 +1675,7 @@ export default function SalesForecastClient() {
                   <p className="text-[14px] font-medium text-slate-600">No Salesperson Data Available</p>
                 </div>
               ) : (
-                <table className="w-full text-left text-[12.5px] border-collapse">
+                <table className="w-full text-left text-[12.5px] border-collapse min-w-[700px]">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
                       <th className="py-3 px-4">Salesperson</th>

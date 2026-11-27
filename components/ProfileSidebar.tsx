@@ -238,21 +238,6 @@ export default function ProfileSidebar({ isOpen, onClose }: ProfileSidebarProps)
                   </p>
 
                   <div className="flex items-center gap-2 mt-2.5 flex-wrap">
-                    <span
-                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
-                        isAdmin
-                          ? "bg-purple-900/70 text-purple-200 border border-purple-500/30"
-                          : "bg-blue-900/70 text-blue-200 border border-blue-500/30"
-                      }`}
-                    >
-                      {isAdmin ? (
-                        <ShieldCheck className="w-3 h-3 text-purple-300" />
-                      ) : (
-                        <User className="w-3 h-3 text-blue-300" />
-                      )}
-                      <span>{isAdmin ? "Global Admin" : "Sub-Admin"}</span>
-                    </span>
-
                     <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 inline-flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span>Active</span>
@@ -405,20 +390,6 @@ export default function ProfileSidebar({ isOpen, onClose }: ProfileSidebarProps)
                   </h4>
 
                   <div className="divide-y divide-slate-100 pt-1">
-                    <div className="py-2 flex items-center justify-between">
-                      <span className="text-slate-500">Account Type</span>
-                      <strong className="text-slate-800 font-medium">
-                        {isAdmin ? "Global Administrator" : "Sub-Administrator"}
-                      </strong>
-                    </div>
-
-                    <div className="py-2 flex items-center justify-between">
-                      <span className="text-slate-500">System Role</span>
-                      <span className="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">
-                        {profileData?.role || currentUser?.role || "sub_admin"}
-                      </span>
-                    </div>
-
                     <div className="py-2 flex items-center justify-between">
                       <span className="text-slate-500">Organization</span>
                       <span className="text-slate-800 font-medium">Decimal CRM</span>

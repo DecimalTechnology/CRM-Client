@@ -613,11 +613,11 @@ export default function TasksClient() {
       </div>
 
       {/* KPI Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
         {/* Total Tasks */}
         <div
           onClick={() => setActiveTab("all")}
-          className={`p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
             activeTab === "all" ? "border-blue-500 ring-1 ring-blue-500" : "border-slate-200"
           }`}
         >
@@ -632,7 +632,7 @@ export default function TasksClient() {
         {/* Pending */}
         <div
           onClick={() => setActiveTab("all")}
-          className="p-3.5 rounded-lg border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+          className="p-3 sm:p-3.5 rounded-lg border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs">
             <span>Pending</span>
@@ -645,7 +645,7 @@ export default function TasksClient() {
         {/* In Progress */}
         <div
           onClick={() => setActiveTab("all")}
-          className="p-3.5 rounded-lg border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+          className="p-3 sm:p-3.5 rounded-lg border border-slate-200 bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs">
             <span>In Progress</span>
@@ -658,7 +658,7 @@ export default function TasksClient() {
         {/* Overdue */}
         <div
           onClick={() => setActiveTab("overdue")}
-          className={`p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
             activeTab === "overdue" ? "border-rose-400 ring-1 ring-rose-400" : "border-slate-200"
           }`}
         >
@@ -673,7 +673,7 @@ export default function TasksClient() {
         {/* Completed */}
         <div
           onClick={() => setActiveTab("completed")}
-          className={`p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
             activeTab === "completed" ? "border-emerald-500 ring-1 ring-emerald-500" : "border-slate-200"
           }`}
         >
@@ -688,7 +688,7 @@ export default function TasksClient() {
         {/* Rejected */}
         <div
           onClick={() => setActiveTab("rejected")}
-          className={`p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-lg border bg-white shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
             activeTab === "rejected" ? "border-rose-400 ring-1 ring-rose-400" : "border-slate-200"
           }`}
         >
@@ -748,13 +748,13 @@ export default function TasksClient() {
       </div>
 
       {/* Filters Bar */}
-      <div className="bg-white p-3.5 rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-center gap-2.5">
+      <div className="bg-white p-2.5 sm:p-3.5 rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-center gap-2 sm:gap-2.5">
         {/* Search */}
-        <div className="relative flex-1 min-w-[200px]">
+        <div className="relative flex-1 min-w-[180px] sm:min-w-[200px]">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search tasks by title, instructions, related records..."
+            placeholder="Search tasks..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-9 pr-3 py-1.5 text-xs rounded-md border border-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
@@ -776,7 +776,7 @@ export default function TasksClient() {
             setSelectedPriority(e.target.value);
             setPage(1);
           }}
-          className="text-xs px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="text-xs px-2 sm:px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer flex-1 sm:flex-initial min-w-[120px] sm:min-w-0"
         >
           <option value="ALL">All Priorities</option>
           <option value="High">High Priority</option>
@@ -791,7 +791,7 @@ export default function TasksClient() {
             setSelectedTaskType(e.target.value);
             setPage(1);
           }}
-          className="text-xs px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="text-xs px-2 sm:px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer flex-1 sm:flex-initial min-w-[120px] sm:min-w-0"
         >
           <option value="ALL">All Types</option>
           {TASK_TYPES.map((t) => (
@@ -808,7 +808,7 @@ export default function TasksClient() {
             setSelectedRelatedType(e.target.value);
             setPage(1);
           }}
-          className="text-xs px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="text-xs px-2 sm:px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer flex-1 sm:flex-initial min-w-[120px] sm:min-w-0"
         >
           <option value="ALL">All Relations</option>
           <option value="Lead">Leads</option>
@@ -825,7 +825,7 @@ export default function TasksClient() {
               setSelectedAssignee(e.target.value);
               setPage(1);
             }}
-            className="text-xs px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer max-w-[180px]"
+            className="text-xs px-2 sm:px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer flex-1 sm:flex-initial max-w-[180px]"
           >
             <option value="ALL">All Team Members</option>
             {assignees.map((a) => (
@@ -884,8 +884,8 @@ export default function TasksClient() {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+          <div className="overflow-x-auto min-w-0">
+            <table className="w-full text-left border-collapse text-xs min-w-[800px]">
               <thead>
                 <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[10.5px]">
                   <th className="py-3 px-3.5">Task Title</th>
@@ -1063,7 +1063,7 @@ export default function TasksClient() {
 
         {/* Pagination Footer */}
         {totalRecords > 0 && (
-          <div className="px-4 py-3 border-t border-slate-200 bg-slate-50/50 flex items-center justify-between text-xs text-slate-500">
+          <div className="px-3 sm:px-4 py-3 border-t border-slate-200 bg-slate-50/50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <div>
               Showing <span className="font-semibold text-slate-700">{tasks.length}</span> of{" "}
               <span className="font-semibold text-slate-700">{totalRecords}</span> tasks

@@ -76,20 +76,11 @@ export default function LoginPage() {
       <header className="w-full border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-xs">
-              <svg
-                className="w-3.5 h-3.5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-              </svg>
-            </div>
-            <span className="font-bold text-sm tracking-tight text-slate-800">
-              Decimal CRM
-            </span>
+            <img
+              src="/decimal-logo.webp"
+              alt="Decimal CRM"
+              className="h-8 w-auto object-contain"
+            />
           </div>
 
           <div className="flex items-center gap-2">
@@ -116,7 +107,7 @@ export default function LoginPage() {
                 Sign In to Decimal CRM
               </h1>
               <p className="text-xs text-slate-500">
-                Single sign-on for Global Admins & Sub-Admins
+                Single sign-on for Decimal CRM
               </p>
             </div>
 

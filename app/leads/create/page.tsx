@@ -122,7 +122,7 @@ const defaultFormData: LeadFormData = {
   industry: "Technology",
   leadOwner: "",
   leadSource: "Meta Paid Ads",
-  leadStatus: "Not Reachable",
+  leadStatus: "Not Contacted",
   street: "",
   city: "",
   state: "",
@@ -282,7 +282,7 @@ function CreateLeadContent() {
           industry: lead.industry || "Technology",
           leadOwner: lead.leadOwner || "",
           leadSource: lead.leadSource || "Meta Paid Ads",
-          leadStatus: lead.leadStatus || "Not Reachable",
+          leadStatus: lead.leadStatus || "Not Contacted",
           street: lead.street || "",
           city: lead.city || "",
           state: lead.state || "",
@@ -450,18 +450,23 @@ function CreateLeadContent() {
   };
 
   const handleSubmit = async (saveAndNew = false) => {
-    // Validation matching Mongoose Lead Model:
-    // firstName (required), email (required), phoneNumber (required), leadOwner (required)
+    // Validation:
+    // firstName (required), lastName (required), phoneNumber (required), leadSource (required), leadOwner (required)
+    // email is optional
     if (!formData.firstName.trim()) {
       setToast({ type: "error", message: "First Name is required." });
       return;
     }
-    if (!formData.email.trim()) {
-      setToast({ type: "error", message: "Email is required." });
+    if (!formData.lastName.trim()) {
+      setToast({ type: "error", message: "Last Name is required." });
       return;
     }
     if (!formData.phoneNumber.trim()) {
       setToast({ type: "error", message: "Phone Number is required." });
+      return;
+    }
+    if (!formData.leadSource || formData.leadSource === "-None-") {
+      setToast({ type: "error", message: "Lead Source is required." });
       return;
     }
     if (!formData.leadOwner.trim()) {
@@ -480,14 +485,14 @@ function CreateLeadContent() {
         firstName: fName,
         lastName: lName,
         name: fullName,
-        email: formData.email.trim().toLowerCase(),
+        email: formData.email.trim() ? formData.email.trim().toLowerCase() : "",
         phoneNumber: formData.phoneNumber.trim(),
         phone: formData.phoneNumber.trim(),
         company: formData.company.trim() || undefined,
         industry: formData.industry === "-None-" ? undefined : formData.industry,
         leadOwner: formData.leadOwner,
         leadSource: formData.leadSource === "-None-" ? undefined : formData.leadSource,
-        leadStatus: formData.leadStatus || "Not Reachable",
+        leadStatus: formData.leadStatus || "Not Contacted",
         street: formData.street.trim() || undefined,
         city: formData.city.trim() || undefined,
         state: formData.state.trim() || undefined,
@@ -529,7 +534,7 @@ function CreateLeadContent() {
   };
 
   return (
-    <div className="w-full bg-white min-h-[calc(100vh-4rem)] p-4 sm:p-7 pb-24 text-slate-800 font-sans">
+    <div className="w-full bg-white min-h-[calc(100vh-4rem)] p-3 sm:p-7 pb-24 text-slate-800 font-sans">
       {/* Toast Alert */}
       {toast && (
         <div
@@ -563,7 +568,7 @@ function CreateLeadContent() {
         </div>
 
         {/* Action Buttons: Cancel, Create Contact, Save and New, Save */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {editId && (
             linkedContact ? (
               <button
@@ -846,7 +851,7 @@ function CreateLeadContent() {
                 </div>
               </div>
 
-              {/* RIGHT COLUMN: Row 1 - Last Name (Optional) */}
+              {/* RIGHT COLUMN: Row 1 - Last Name (Required: Red Left Bar) */}
               <div className="flex flex-col sm:flex-row sm:items-center">
                 <label className="sm:w-44 text-left sm:text-right sm:pr-4 text-[13.5px] sm:text-[14px] text-slate-600 font-normal mb-1 sm:mb-0 shrink-0">
                   Last Name
@@ -854,16 +859,17 @@ function CreateLeadContent() {
                 <div className="flex-1 max-w-md">
                   <input
                     type="text"
+                    required
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder=""
-                    className="w-full h-[38px] bg-white border border-[#cbd5e1] hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600/30 rounded px-3 text-[13.5px] sm:text-[14px] text-slate-800 placeholder:text-slate-400 transition-colors"
+                    className="w-full h-[38px] bg-white border border-[#cbd5e1] border-l-[3.5px] border-l-[#ef4444] hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600/30 rounded px-3 text-[13.5px] sm:text-[14px] text-slate-800 placeholder:text-slate-400 transition-colors"
                   />
                 </div>
               </div>
 
-              {/* LEFT COLUMN: Row 2 - Email (Required: Red Left Bar) */}
+              {/* LEFT COLUMN: Row 2 - Email (Optional) */}
               <div className="flex flex-col sm:flex-row sm:items-center">
                 <label className="sm:w-44 text-left sm:text-right sm:pr-4 text-[13.5px] sm:text-[14px] text-slate-600 font-normal mb-1 sm:mb-0 shrink-0">
                   Email
@@ -871,12 +877,11 @@ function CreateLeadContent() {
                 <div className="flex-1 max-w-md">
                   <input
                     type="email"
-                    required
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder=""
-                    className="w-full h-[38px] bg-white border border-[#cbd5e1] border-l-[3.5px] border-l-[#ef4444] hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600/30 rounded px-3 text-[13.5px] sm:text-[14px] text-slate-800 placeholder:text-slate-400 transition-colors"
+                    className="w-full h-[38px] bg-white border border-[#cbd5e1] hover:border-slate-400 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600/30 rounded px-3 text-[13.5px] sm:text-[14px] text-slate-800 placeholder:text-slate-400 transition-colors"
                   />
                 </div>
               </div>
@@ -983,7 +988,7 @@ function CreateLeadContent() {
                 </div>
               </div>
 
-              {/* RIGHT COLUMN: Row 4 - Lead Source (Yellow Dot Indicator) */}
+              {/* RIGHT COLUMN: Row 4 - Lead Source (Required: Red Left Bar) */}
               <div className="flex flex-col sm:flex-row sm:items-center">
                 <label className="sm:w-44 text-left sm:text-right sm:pr-4 text-[13.5px] sm:text-[14px] text-slate-600 font-normal mb-1 sm:mb-0 shrink-0">
                   Lead Source
@@ -991,10 +996,11 @@ function CreateLeadContent() {
                 <div className="flex-1 max-w-md relative flex items-center">
                   <div className="absolute left-3 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#f59e0b] pointer-events-none" />
                   <select
+                    required
                     name="leadSource"
                     value={formData.leadSource}
                     onChange={handleChange}
-                    className="w-full h-[38px] bg-white border border-[#cbd5e1] hover:border-slate-400 focus:border-blue-600 focus:outline-none rounded pl-8 pr-8 text-[13.5px] sm:text-[14px] text-slate-800 font-normal cursor-pointer appearance-none transition-colors"
+                    className="w-full h-[38px] bg-white border border-[#cbd5e1] border-l-[3.5px] border-l-[#ef4444] hover:border-slate-400 focus:border-blue-600 focus:outline-none rounded pl-8 pr-8 text-[13.5px] sm:text-[14px] text-slate-800 font-normal cursor-pointer appearance-none transition-colors"
                   >
                     {SOURCE_OPTIONS.map((src) => (
                       <option key={src} value={src}>

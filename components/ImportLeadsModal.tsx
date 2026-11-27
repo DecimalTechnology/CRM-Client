@@ -54,7 +54,7 @@ export default function ImportLeadsModal({
     currentUser?._id ||
     (admins.length > 0 ? admins[0].id : "");
   const [selectedOwnerId, setSelectedOwnerId] = useState<string>(defaultOwnerId);
-  const [defaultStatus, setDefaultStatus] = useState<string>("Not Reachable");
+  const [defaultStatus, setDefaultStatus] = useState<string>("Not Contacted");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -159,7 +159,7 @@ export default function ImportLeadsModal({
     try {
       const allMapped = parsedRows.map((row) => {
         const mapped = mapCsvRowToLeadPayload(row, selectedOwnerId);
-        if (!mapped.leadStatus || mapped.leadStatus === "Not Reachable") {
+        if (!mapped.leadStatus || mapped.leadStatus === "Not Reachable" || mapped.leadStatus === "Not Contacted") {
           mapped.leadStatus = defaultStatus;
         }
         return mapped;

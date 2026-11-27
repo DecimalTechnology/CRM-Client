@@ -619,8 +619,8 @@ export default function ContactsClient({
         )}
 
         {/* 1. Subheader: Clean Horizontal View Tabs */}
-        <div className="bg-white border-b border-slate-200/90 px-4 pt-2 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-6">
+        <div className="bg-white border-b border-slate-200/90 px-3 sm:px-4 pt-2 flex items-center justify-between shrink-0 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-4 sm:gap-6 whitespace-nowrap">
             <button
               onClick={() => handleTabChange("all")}
               className={`text-[13px] transition-colors cursor-pointer pb-2 ${
@@ -659,11 +659,11 @@ export default function ContactsClient({
         </div>
 
         {/* 2. Action Toolbar */}
-        <div className="px-4 py-2 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="px-3 sm:px-4 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setShowFilterSidebar(!showFilterSidebar)}
-              className={`px-2.5 py-1 rounded-[4px] border border-slate-300 text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs ${
+              className={`px-2 sm:px-2.5 py-1 rounded-[4px] border border-slate-300 text-[12px] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs ${
                 showFilterSidebar
                   ? "bg-slate-100 text-slate-800 font-medium border-slate-400"
                   : "bg-white text-slate-700 hover:bg-slate-50"
@@ -678,7 +678,7 @@ export default function ContactsClient({
                 setContacts((prev) => [...prev].reverse());
                 showToast("info", "Sorted list records.");
               }}
-              className="px-2.5 py-1 rounded-[4px] border border-slate-300 bg-white hover:bg-slate-50 text-[#1976d2] text-[12px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+              className="px-2 sm:px-2.5 py-1 rounded-[4px] border border-slate-300 bg-white hover:bg-slate-50 text-[#1976d2] text-[12px] font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
             >
               <ArrowUpDown className="w-3.5 h-3.5" />
               <span>Sort ✕</span>
@@ -702,13 +702,13 @@ export default function ContactsClient({
           </div>
 
           {/* Right: Create Contact Button */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={handleOpenCreateModal}
-              className="px-3.5 py-1.5 bg-[#1976d2] hover:bg-[#1565c0] text-white text-[12.5px] font-medium rounded-[4px] transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+              className="px-2.5 sm:px-3.5 py-1.5 bg-[#1976d2] hover:bg-[#1565c0] text-white text-[12.5px] font-medium rounded-[4px] transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Create Contact</span>
+              <span>Create<span className="hidden sm:inline"> Contact</span></span>
             </button>
 
             <button
@@ -721,7 +721,7 @@ export default function ContactsClient({
         </div>
 
         {/* 3. Main Content: Left Filter Sidebar + Data Table */}
-        <div className="px-4 pb-4 flex gap-3 items-start flex-1 min-w-0">
+        <div className="px-2.5 sm:px-4 pb-4 flex gap-3 items-start flex-1 min-w-0">
           
           {/* LEFT FILTER SIDEBAR */}
           {showFilterSidebar && (
@@ -831,10 +831,150 @@ export default function ContactsClient({
             </div>
           )}
 
+          {/* MOBILE FILTER DRAWER */}
+          {showFilterSidebar && (
+            <div className="fixed inset-0 z-50 md:hidden flex justify-end">
+              <div
+                className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+                onClick={() => setShowFilterSidebar(false)}
+              />
+              <div className="relative w-full max-w-xs bg-white h-full shadow-2xl p-4 flex flex-col justify-between overflow-y-auto z-10 animate-slideLeft">
+                <div>
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <div className="flex items-center gap-2">
+                      <Filter className="w-4 h-4 text-[#1976d2]" />
+                      <h3 className="font-semibold text-slate-800 text-[14px]">Filter Contacts</h3>
+                    </div>
+                    <button
+                      onClick={() => setShowFilterSidebar(false)}
+                      className="p-1 rounded text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="py-3 border-b border-slate-100">
+                    <span className="block text-slate-800 font-medium text-[12.5px] mb-1.5">
+                      Search Contacts
+                    </span>
+                    <div className="relative">
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        placeholder="Search contacts..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full bg-white border border-slate-300 rounded-[4px] text-[12.5px] pl-8 pr-2 py-1.5 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="py-3 space-y-3 text-[12px]">
+                    {isAdmin ? (
+                      <div>
+                        <span className="block text-slate-600 text-[12px] mb-1 font-medium">Contact Owner</span>
+                        <select
+                          value={filterOwner}
+                          onChange={(e) => handleOwnerChange(e.target.value)}
+                          className="w-full bg-white border border-slate-300 rounded-[4px] text-[12.5px] px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+                        >
+                          <option value="all">All Owners</option>
+                          {admins.map((adm) => (
+                            <option key={adm.id} value={adm.name}>
+                              {adm.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : (
+                      <div>
+                        <span className="block text-slate-600 text-[12px] mb-1 font-medium">Contact Owner</span>
+                        <div className="w-full bg-slate-50 border border-slate-200 rounded-[4px] text-[12px] px-2.5 py-1.5 text-slate-700 flex items-center justify-between">
+                          <span className="font-medium truncate">{currentUser?.name || "Assigned to You"}</span>
+                          <User className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />
+                        </div>
+                      </div>
+                    )}
+
+                    <div>
+                      <span className="block text-slate-600 text-[12px] mb-1 font-medium">Contact Type</span>
+                      <select
+                        value={filterType}
+                        onChange={(e) => handleTypeChange(e.target.value)}
+                        className="w-full bg-white border border-slate-300 rounded-[4px] text-[12.5px] px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+                      >
+                        <option value="all">All Types</option>
+                        {CONTACT_TYPES.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <span className="block text-slate-600 text-[12px] mb-1 font-medium">Industry</span>
+                      <select
+                        value={filterIndustry}
+                        onChange={(e) => handleIndustryChange(e.target.value)}
+                        className="w-full bg-white border border-slate-300 rounded-[4px] text-[12.5px] px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+                      >
+                        <option value="all">All Industries</option>
+                        {industryOptions.filter((i) => i !== "-None-").map((ind) => (
+                          <option key={ind} value={ind}>
+                            {ind}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <span className="block text-slate-600 text-[12px] mb-1 font-medium">Lead Source</span>
+                      <select
+                        value={filterSource}
+                        onChange={(e) => handleSourceChange(e.target.value)}
+                        className="w-full bg-white border border-slate-300 rounded-[4px] text-[12.5px] px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-blue-500 cursor-pointer"
+                      >
+                        <option value="all">All Sources</option>
+                        {sourceOptions.filter((s) => s !== "-None-").map((src) => (
+                          <option key={src} value={src}>
+                            {src}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-slate-200 flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      setSearchTerm("");
+                      setFilterType("all");
+                      setFilterIndustry("all");
+                      setFilterSource("all");
+                      if (isAdmin) setFilterOwner("all");
+                      setShowFilterSidebar(false);
+                    }}
+                    className="flex-1 py-2 rounded border border-slate-300 text-slate-600 text-xs font-medium hover:bg-slate-50 cursor-pointer"
+                  >
+                    Reset
+                  </button>
+                  <button
+                    onClick={() => setShowFilterSidebar(false)}
+                    className="flex-1 py-2 rounded bg-[#1976d2] text-white text-xs font-medium hover:bg-blue-700 cursor-pointer"
+                  >
+                    Apply Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* RIGHT: CONTACTS DATA TABLE */}
           <div className="flex-1 bg-white rounded-[4px] border border-slate-200 shadow-2xs overflow-hidden flex flex-col min-w-0">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto min-w-0">
+              <table className="w-full text-left border-collapse min-w-[760px]">
                 <thead>
                   <tr className="bg-white border-b border-slate-200 text-[12px] font-medium text-slate-600 h-[36px]">
                     <th className="py-2 px-3 w-8">
@@ -988,7 +1128,7 @@ export default function ContactsClient({
 
                           {/* Actions */}
                           <td className="py-2 px-3 text-right">
-                            <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center justify-end gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                               <button
                                 onClick={() => handleOpenDealModalForContact(contact)}
                                 title="Create / View Deals for this Contact"
@@ -1028,7 +1168,7 @@ export default function ContactsClient({
             </div>
 
             {/* Pagination Controls */}
-            <div className="bg-white border-t border-slate-200 px-4 py-2 flex items-center justify-between text-[12px] text-slate-600">
+            <div className="bg-white border-t border-slate-200 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-600">
               <div className="flex items-center gap-1">
                 <span>Total Records </span>
                 <span className="font-semibold text-slate-800">{totalRecords}</span>

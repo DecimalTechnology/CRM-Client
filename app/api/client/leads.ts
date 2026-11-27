@@ -3,6 +3,7 @@ import { getSubAdminsClient } from "./admin";
 import { getCurrentUser } from "../../utils/auth";
 
 export const LEAD_STATUSES = [
+  "Not Contacted",
   "Not Reachable",
   "Contacted",
   "Qualified",
@@ -203,7 +204,7 @@ const mapServerLead = (l: any, idx = 0): Lead => {
     mobile: l.mobile || l.phoneNumber || l.phone || "",
     industry: l.industry || "",
     leadSource: l.leadSource || "",
-    leadStatus: l.leadStatus || l.status || "Not Reachable",
+    leadStatus: l.leadStatus || l.status || "Not Contacted",
     leadStage: l.leadStage || l.stage || "New Lead",
     stage: l.leadStage || l.stage || "New Lead",
     street: l.street || "",

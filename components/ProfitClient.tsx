@@ -255,8 +255,8 @@ export default function ProfitClient() {
             </span>
           </div>
 
-          <div className="overflow-x-auto flex-1">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto min-w-0 flex-1">
+            <table className="w-full text-left text-xs border-collapse min-w-[560px]">
               <thead>
                 <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold text-[10.5px] uppercase tracking-wider">
                   <th className="py-2.5 px-3.5">Service Name</th>
@@ -372,8 +372,8 @@ export default function ProfitClient() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto min-w-0">
+            <table className="w-full text-left text-xs border-collapse min-w-[480px]">
               <thead>
                 <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold text-[10.5px] uppercase tracking-wider">
                   <th className="py-2.5 px-3.5">Team Member</th>

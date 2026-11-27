@@ -164,7 +164,7 @@ export function mapCsvRowToLeadPayload(row: Record<string, string>, defaultOwner
   const companyDesignation = getVal("companyDesignation", "designation", "title", "jobTitle");
   const industry = getVal("industry", "sector");
   const leadSource = getVal("leadSource", "source", "origin");
-  const leadStatus = getVal("leadStatus", "status") || "Not Reachable";
+  const leadStatus = getVal("leadStatus", "status") || "Not Contacted";
   const leadStage = getVal("leadStage", "stage") || "New Lead";
   const leadOwner = getVal("leadOwner", "owner", "assignedTo");
   const street = getVal("street", "address", "addressLine1");
@@ -200,7 +200,7 @@ export function mapCsvRowToLeadPayload(row: Record<string, string>, defaultOwner
 // Sample CSV template string for downloading
 export const SAMPLE_LEADS_CSV = [
   "First Name,Last Name,Email,Phone Number,Company,Industry,Lead Source,Lead Status,Lead Owner,City,Country,Notes",
-  "Michael,Scott,m.scott@dundermifflin.com,+1 570 555 0123,Dunder Mifflin,Paper & Office Supplies,Referral,Qualified,Super Admin,Scranton,United States,Interested in enterprise paper supplies contract.",
-  "Pam,Beesly,p.beesly@dundermifflin.com,+1 570 555 0124,Dunder Mifflin,Paper & Office Supplies,Cold Call,Contacted,Adarsh,Scranton,United States,Requested corporate quotation and demo schedule.",
-  "Jim,Halpert,j.halpert@dundermifflin.com,+1 570 555 0125,Athlead,Sports Marketing,Website,Follow up,Shishir Surendran,Philadelphia,United States,Looking for multi-seat CRM integration.",
+  "Michael,Scott,m.scott@dundermifflin.com,+1 570 555 0123,Dunder Mifflin,Paper & Office Supplies,Meta Paid Ads,Not Contacted,Super Admin,Scranton,United States,Interested in enterprise paper supplies contract.",
+  "Pam,Beesly,p.beesly@dundermifflin.com,+1 570 555 0124,Dunder Mifflin,Paper & Office Supplies,Google Ads,Contacted,Adarsh,Scranton,United States,Requested corporate quotation and demo schedule.",
+  "Jim,Halpert,,+1 570 555 0125,Athlead,Sports Marketing,Referral,Not Contacted,Shishir Surendran,Philadelphia,United States,Looking for multi-seat CRM integration.",
 ].join("\r\n");

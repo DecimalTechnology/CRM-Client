@@ -166,44 +166,33 @@ export default function Sidebar({
       href: "/sub-admins",
       icon: ShieldCheck,
       show: isAdmin,
-      badge: "Admin",
-      badgeClassName: "bg-blue-900/60 text-blue-300",
     },
   ];
 
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#141f36] text-[#b8c5db] w-[210px] select-none font-sans border-r border-[#1e2d4a]">
       
-      {/* 1. Zoho CRM Brand Header */}
-      <div className="h-11 px-3 flex items-center justify-between border-b border-[#1b2944] bg-[#111c2e]">
-        <div className="flex items-center gap-2 cursor-pointer hover:text-white transition-colors">
-          <div className="h-5.5 w-5.5 rounded bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-xs">
-            <svg
-              className="w-3.5 h-3.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          <span className="font-semibold text-[13px] tracking-tight text-white flex items-center gap-1">
-            Decimal CRM <ChevronDown className="w-3 h-3 text-slate-400" />
-          </span>
-        </div>
+      {/* 1. Brand Header (Full White, Large Logo) */}
+      <div className="h-12 px-3 flex items-center justify-between border-b border-slate-200 bg-white">
+        <Link href="/dashboard" className="flex items-center cursor-pointer">
+          <img
+            src="/decimal-logo.webp"
+            alt="Decimal - We Transform Ideas"
+            className="h-8 max-h-8.5 w-auto object-contain"
+          />
+        </Link>
 
         <div className="flex items-center gap-0.5">
           <button
             title="Collapse Sidebar"
-            className="p-1 rounded text-slate-400 hover:text-slate-200 hover:bg-[#1a2842] transition-colors cursor-pointer"
+            className="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <SidebarIcon className="w-3.5 h-3.5" />
           </button>
           {onCloseMobile && (
             <button
               onClick={onCloseMobile}
-              className="lg:hidden p-1 rounded text-slate-400 hover:text-white cursor-pointer"
+              className="lg:hidden p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -270,11 +259,8 @@ export default function Sidebar({
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-[12px] font-medium text-slate-200 group-hover:text-white truncate transition-colors">
-                {user?.name || user?.email?.split("@")[0] || "Admin"}
+                {user?.name || user?.email?.split("@")[0] || "User"}
               </p>
-              <span className="text-[10px] text-blue-400 font-normal">
-                {isAdmin ? "Global Admin" : "Sub-Admin"}
-              </span>
             </div>
           </div>
 

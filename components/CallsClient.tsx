@@ -240,7 +240,7 @@ export default function CallsClient() {
       </div>
 
       {/* 2. KPI Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
         {/* Total Calls */}
         <div
           onClick={() => setActiveTab("all")}
@@ -458,8 +458,8 @@ export default function CallsClient() {
             </div>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-[12.5px] border-collapse">
+          <div className="overflow-x-auto min-w-0">
+            <table className="w-full text-left text-[12.5px] border-collapse min-w-[760px]">
               <thead>
                 <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-semibold text-[11px] uppercase tracking-wider">
                   <th className="py-3 px-4">Subject & Details</th>

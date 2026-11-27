@@ -47,19 +47,20 @@ export default function Header({
   };
 
   return (
-    <header className="h-12 w-full bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 font-sans select-none">
+    <header className="h-12 w-full bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between sticky top-0 z-20 font-sans select-none">
       
       {/* Left: Module Title & Mobile Toggle */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         {onOpenMobileMenu && (
           <button
             onClick={onOpenMobileMenu}
-            className="lg:hidden p-1 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
+            aria-label="Open Navigation Menu"
+            className="lg:hidden p-1.5 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
         )}
-        <h1 className="text-[17px] font-semibold text-slate-900 tracking-tight">
+        <h1 className="text-[15px] sm:text-[17px] font-semibold text-slate-900 tracking-tight truncate">
           {displayTitle}
         </h1>
       </div>
@@ -90,7 +91,7 @@ export default function Header({
           <button
             onClick={onOpenProfile}
             type="button"
-            title={`${user?.name || user?.email} (${isAdmin ? "Global Admin" : "Sub-Admin"}) - Open Profile Sidebar`}
+            title={`${user?.name || user?.email} - Profile`}
             className="w-7 h-7 rounded-full bg-[#1976d2] hover:bg-blue-700 text-white font-semibold text-[11px] flex items-center justify-center uppercase cursor-pointer select-none transition-all hover:scale-105 shadow-xs"
           >
             {user?.name ? user.name.slice(0, 2) : <User className="w-3.5 h-3.5" />}

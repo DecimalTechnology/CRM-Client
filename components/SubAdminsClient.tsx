@@ -346,8 +346,8 @@ export default function SubAdminsClient({
 
         {/* Zoho CRM Data Table */}
         <div className="bg-white rounded-md border border-slate-200 shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="overflow-x-auto min-w-0">
+            <table className="w-full text-left border-collapse min-w-[700px]">
               <thead>
                 <tr className="bg-[#f8f9fb] border-b border-slate-200 text-[12.5px] font-semibold text-slate-700">
                   <th className="py-3 px-3.5 w-10">
